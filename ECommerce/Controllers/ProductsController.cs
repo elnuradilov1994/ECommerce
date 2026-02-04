@@ -81,37 +81,37 @@ namespace ECommerce.Controllers
 
 
 
-        //[HttpDelete]
+        [HttpDelete]
 
-        //public async Task<Brand> DeleteBrand(int id)
-        //{
-        //    var deletedBrand = await _context.Brands.FirstOrDefaultAsync(b=>b.Id==id);
-        //    _context.Brands.Remove(deletedBrand);
-        //    await _context.SaveChangesAsync();
-        //    return Ok();
-        //}
+        public async Task<IActionResult> DeleteBrand(int id)
+        {
+            var deletedBrand = await _context.Brands.FirstOrDefaultAsync(b => b.Id == id);
+            _context.Brands.Remove(deletedBrand);
+            await _context.SaveChangesAsync();
+            return Ok();
+        }
 
-        //[HttpDelete]
+        [HttpDelete]
 
-        //public async Task<Product> DeleteProduct(int id)
-        //{
-        //    var deletedProduct = await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
-        //    _context.Products.Remove(deletedProduct);
-        //    await _context.SaveChangesAsync();
-        //    return Ok();
-        //}
+        public async Task<IActionResult> DeleteProduct(int id)
+        {
+            var deletedProduct = await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
+            _context.Products.Remove(deletedProduct);
+            await _context.SaveChangesAsync();
+            return Ok();
+        }
 
-        //[HttpPut]
-        //public async Task<Product> UpdateProduct(int id, UpdateProductDto updateProductDto)
-        //{
-        //    var updatedProduct = await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
-        //    updatedProduct.Name = updateProductDto.Name;
-        //    updatedProduct.Description = updateProductDto.Description;
-        //    updatedProduct.Price = updateProductDto.Price;
-        //    updatedProduct.BrandID = updateProductDto.BrandID;
-        //    _context.Products.Update(updatedProduct);
-        //    await _context.SaveChangesAsync();
-        //    return Ok();
-        //}
+        [HttpPut]
+        public async Task<IActionResult> UpdateProduct(int id, UpdateProductDto updateProductDto)
+        {
+            var updatedProduct = await _context.Products.FirstOrDefaultAsync(p => p.Id == id);
+            updatedProduct.Name = updateProductDto.Name;
+            updatedProduct.Description = updateProductDto.Description;
+            updatedProduct.Price = updateProductDto.Price;
+            updatedProduct.BrandID = updateProductDto.BrandID;
+            _context.Products.Update(updatedProduct);
+            await _context.SaveChangesAsync();
+            return Ok();
+        }
     }
 }
