@@ -113,5 +113,17 @@ namespace ECommerce.Controllers
             await _context.SaveChangesAsync();
             return Ok();
         }
+
+
+        [HttpPut]
+        public async Task<IActionResult> UpdateBrand(int id, UpdateBrandDto brandDto)
+        {
+            var updatedBrand = await _context.Brands.FirstOrDefaultAsync(b => b.Id == id);
+            updatedBrand.Name = updatedBrand.Name;
+            updatedBrand.Description = updatedBrand.Description;
+            _context.Brands.Update(updatedBrand);
+            await _context.SaveChangesAsync();
+            return Ok();
+        }
     }
 }
